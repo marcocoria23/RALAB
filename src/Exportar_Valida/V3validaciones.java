@@ -16432,6 +16432,103 @@ if (ArrayResult.size() > 0) {
             coni = 1;
             System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
         }
+        
+        ArrayResult = Individual.Fecha_Audiencia_Preliminar(Con1, Con2);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja4.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+            // AGRUPAR EXPEDIENTES POR CLAVE DE ORGANO
+            Map<String, List<String>> expedientesPorOrgano = new LinkedHashMap<>();
+            if (ArrayResult.size() < 2500) {
+                for (int i = 0; i < ArrayResult.size(); i++) {
+                    String txtD1 = Arrays.toString(ArrayResult.get(i));
+                    txtD1 = txtD1.replace("[", "")
+                            .replace("]", "")
+                            .replace(" 00:00:00.0", "");
+                    String[] parts = txtD1.split(",");
+                    String claveOrgano = parts[0].trim();
+                    String claveExpediente = parts[1].trim();
+                    expedientesPorOrgano
+                            .computeIfAbsent(claveOrgano, k -> new ArrayList<String>())
+                            .add(claveExpediente);
+                }
+            } else {
+                expedientesPorOrgano.put("General", Arrays.asList("General"));
+            }
+            // CREAR FILAS POR CADA CLAVE DE ORGANO
+            int filaActual = conEnc + 1;
+            for (Map.Entry<String, List<String>> entry : expedientesPorOrgano.entrySet()) {
+                String claveOrgano = entry.getKey();
+                List<String> expedientes = entry.getValue();
+                String textoExpedientes = String.join(" , ", expedientes);
+                String totalCasos;
+                if (claveOrgano.equals("General")) {
+                    totalCasos = String.valueOf(ArrayResult.size());
+                } else {
+                    totalCasos = String.valueOf(expedientes.size());
+                }
+                HSSFRow filaDatos = hoja4.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(textoExpedientes));
+
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(
+                        "Cuando ¿Hubo celebración de audiencia preliminar (AUDIENCIA_PRELIM)? = Sí (1) y ¿Hubo celebración de audiencia de juicio (AUDIENCIA_JUICIO)?  = Si (1), la fecha de audiencia preliminar (FECHA_AUDIENCIA_PRELIM) debe ser igual o menor a la fecha de audiencia de Juicio (FECHA_AUDIENCIA_JUICIO)."
+                ));
+
+                HSSFCell celdaTotal = filaDatos.createCell((short) 3);
+                celdaTotal.setCellStyle(estiloCeldabordes0);
+                celdaTotal.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaTotal.setCellValue(new HSSFRichTextString(totalCasos));
+
+                filaActual++;
+            }
+            coni = expedientesPorOrgano.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }
+        
 
         ArrayResult = Individual.Fecha_Acto_procesalNE(Con1, Con2);
         if (ArrayResult.size() > 0) {

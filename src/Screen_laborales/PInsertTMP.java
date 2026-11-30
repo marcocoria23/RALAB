@@ -725,6 +725,7 @@ public class PInsertTMP extends javax.swing.JFrame {
              if (Estatus.equals("I") || Estatus.equals("") ){   
             int resp = JOptionPane.showConfirmDialog(null, "¿Esta seguro de Insertar todos los archivos RALAB?", "Alerta!", JOptionPane.YES_NO_OPTION);   
            if (resp == JOptionPane.YES_OPTION) {
+               System.out.println("Insertando...");
                procedure.elimina_v3_TMP_TR(clave_entidad, Periodo, clave_organo, "TMP");
                CTablas1.setSelectedIndex(0);   
                 ReadCtrl.Read_Control_Expediente();

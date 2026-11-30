@@ -723,6 +723,45 @@ public class V3QIndividual {
         return Array;
     }
 
+    
+     // Cuando ¿Hubo celebración de audiencia preliminar (AUDIENCIA_PRELIM)? = Sí (1) y ¿Hubo celebración de audiencia de juicio (AUDIENCIA_JUICIO)?  = Si (1), la fecha de audiencia preliminar (FECHA_AUDIENCIA_PRELIM) debe ser igual o menor a la fecha de audiencia de Juicio (FECHA_AUDIENCIA_JUICIO).
+    public ArrayList Fecha_Audiencia_Preliminar(String Con1, String Con2){
+        conexion.Conectar();
+        Array = new ArrayList();
+        sql = "SELECT SUBSTR(CLAVE_ORGANO,0,2) AS ENTIDAD, CLAVE_ORGANO,EXPEDIENTE_CLAVE,PERIODO, AUDIENCIA_PRELIM, AUDIENCIA_JUICIO, FECHA_AUDIENCIA_PRELIM, FECHA_AUDIENCIA_JUICIO, COMENTARIOS\n"
+                + "FROM "+Con1+"TR_INDIVIDUAL"+Con2+"\n"
+                + "WHERE AUDIENCIA_PRELIM = 1 \n"
+                + "    AND AUDIENCIA_JUICIO = 1\n"
+                + "    AND FECHA_AUDIENCIA_PRELIM > FECHA_AUDIENCIA_JUICIO\n"
+                + "    AND FECHA_AUDIENCIA_PRELIM <> TO_DATE('09/09/1899','DD/MM/YYYY')\n"
+                + "    AND FECHA_AUDIENCIA_JUICIO <> TO_DATE('09/09/1899','DD/MM/YYYY')\n"
+                + "AND ((SUBSTR(CLAVE_ORGANO,0,2)='" + PValidacion.clave_entidad + "' AND PERIODO='" + PValidacion.periodo + "')OR (CLAVE_ORGANO='" + PValidacion.clave_organo + "' AND PERIODO='" + PValidacion.periodo + "'))";
+        System.out.println(sql);
+        resul = conexion.consultar(sql);
+        try {
+            while (resul.next()) {
+                String fechaPrelim = resul.getString("FECHA_AUDIENCIA_PRELIM");
+                if (fechaPrelim != null && fechaPrelim.length() >= 10) {
+                    String[] partesFecha = fechaPrelim.substring(0, 10).split("-");
+                    fechaPrelim = partesFecha[2] + "/" + partesFecha[1] + "/" + partesFecha[0]; // DD/MM/YYYY
+                }
+                Array.add(new String[]{
+                    resul.getString("CLAVE_ORGANO"),
+                    resul.getString("EXPEDIENTE_CLAVE"),
+                    fechaPrelim,
+                    resul.getString("COMENTARIOS")
+                });
+            }
+            conexion.close();
+        } catch (SQLException ex) {
+            Logger.getLogger(V1querys.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        return Array;
+    }
+
+    
+    
+    
 //Query de validacion donde la Fecha del último acto procesal no debe de ser menor  a la fecha de apertura del expediente
     public ArrayList Fecha_Acto_procesalNE(String Con1, String Con2){
         conexion.Conectar();
