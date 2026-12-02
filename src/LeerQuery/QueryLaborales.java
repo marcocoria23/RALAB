@@ -2083,7 +2083,7 @@ public class QueryLaborales {
             }
             resul = stmt.executeQuery(consultaFiltro.toString().replace(";", ""));
             //resul = stmt.executeQuery(consultaFiltro.toString().replace(";", ""));
-                System.out.println("Sqllll"+sql);
+                System.out.println("SQLLLL"+consultaFiltro.toString().replace(";", ""));
                     while (resul.next()) {
                         ArrayList<String> fila = new ArrayList<>();
                         fila.add(resul.getString(1)); // Añadir la primera columna
