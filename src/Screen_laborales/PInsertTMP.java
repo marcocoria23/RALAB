@@ -68,8 +68,8 @@ public class PInsertTMP extends javax.swing.JFrame {
      * Creates new form PIsnsertTMP
      */
        public static String tabla="",rutaT="",Versiones="",Periodo="",Nombre_archivo="",Directorio="",procedimiento,Carpeta="";
-       public static String clave_entidad="",clave_organo="",NMunicipio="",NENTIDAD="",BD="",Estatus="";
-       public static boolean ventanaAbierta = false,Bandera=false,CarpetaArchivos=false,cve_org=false,cve_ent=false;
+       public static String clave_entidad="",clave_organo="",NMunicipio="",NENTIDAD="",BD="",Estatus="",Existe_Control_expe="";
+       public static boolean ventanaAbierta = false,Bandera=false,CarpetaArchivos=false,cve_org=false,cve_ent=false,B_acumula=false;
        String ruta="",TexTabla="",TexProc;
        List<String> testList = new ArrayList<String>();
        List<String> testProc = new ArrayList<String>();
@@ -135,6 +135,7 @@ public class PInsertTMP extends javax.swing.JFrame {
         Centidad = new javax.swing.JComboBox();
         Jorgano = new javax.swing.JLabel();
         CorganoJur = new javax.swing.JComboBox();
+        jRadioButton3 = new javax.swing.JRadioButton();
         jLabel2 = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -276,6 +277,13 @@ public class PInsertTMP extends javax.swing.JFrame {
             }
         });
 
+        jRadioButton3.setText("Acumular Info");
+        jRadioButton3.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jRadioButton3ActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout PanelILayout = new javax.swing.GroupLayout(PanelI);
         PanelI.setLayout(PanelILayout);
         PanelILayout.setHorizontalGroup(
@@ -284,24 +292,22 @@ public class PInsertTMP extends javax.swing.JFrame {
                 .addGap(6, 6, 6)
                 .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelILayout.createSequentialGroup()
-                        .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jRadioButton2)
-                            .addGroup(PanelILayout.createSequentialGroup()
-                                .addComponent(LEntidad2)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(LEntidad, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jRadioButton1))
+                        .addComponent(jRadioButton2)
+                        .addGap(61, 61, 61)
+                        .addComponent(jRadioButton1)
+                        .addGap(40, 40, 40)
+                        .addComponent(jRadioButton3))
                     .addGroup(PanelILayout.createSequentialGroup()
-                        .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(PanelILayout.createSequentialGroup()
-                                .addGap(4, 4, 4)
-                                .addComponent(jLabel4))
-                            .addComponent(Lname)
-                            .addGroup(PanelILayout.createSequentialGroup()
-                                .addGap(49, 49, 49)
-                                .addComponent(CTablas1, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(0, 0, Short.MAX_VALUE)))
+                        .addComponent(LEntidad2)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(LEntidad, javax.swing.GroupLayout.PREFERRED_SIZE, 217, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(PanelILayout.createSequentialGroup()
+                        .addGap(4, 4, 4)
+                        .addComponent(jLabel4))
+                    .addComponent(Lname)
+                    .addGroup(PanelILayout.createSequentialGroup()
+                        .addGap(49, 49, 49)
+                        .addComponent(CTablas1, javax.swing.GroupLayout.PREFERRED_SIZE, 340, javax.swing.GroupLayout.PREFERRED_SIZE)))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelILayout.createSequentialGroup()
                 .addGap(0, 0, Short.MAX_VALUE)
@@ -339,12 +345,12 @@ public class PInsertTMP extends javax.swing.JFrame {
                                     .addComponent(Rclave_organo)))))
                     .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                         .addGroup(PanelILayout.createSequentialGroup()
+                            .addGap(342, 342, 342)
+                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(PanelILayout.createSequentialGroup()
                             .addComponent(jLabel1)
                             .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(CTablas, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGroup(PanelILayout.createSequentialGroup()
-                            .addGap(342, 342, 342)
-                            .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addComponent(CTablas, javax.swing.GroupLayout.PREFERRED_SIZE, 327, javax.swing.GroupLayout.PREFERRED_SIZE))))
                 .addGap(29, 29, 29))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelILayout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -354,18 +360,18 @@ public class PInsertTMP extends javax.swing.JFrame {
         PanelILayout.setVerticalGroup(
             PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(PanelILayout.createSequentialGroup()
+                .addContainerGap()
                 .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(PanelILayout.createSequentialGroup()
-                        .addContainerGap()
                         .addGroup(PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addComponent(LEntidad2)
                             .addComponent(LEntidad, javax.swing.GroupLayout.PREFERRED_SIZE, 15, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jRadioButton2))
-                    .addGroup(PanelILayout.createSequentialGroup()
-                        .addGap(18, 18, 18)
-                        .addComponent(jRadioButton1)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, PanelILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jRadioButton1)
+                        .addComponent(jRadioButton3)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(Lname)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(CTablas1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -718,7 +724,7 @@ public class PInsertTMP extends javax.swing.JFrame {
                 Total_Insertados inser=new Total_Insertados();
                 Estatus=V3queryNE.Estatus_TMP(clave_entidad, clave_organo, Periodo);
                 System.out.println("Estatus"+Estatus);
-        if(jRadioButton2.isSelected()){        
+            if(jRadioButton2.isSelected()){        
           
             if (!CPeriodo.equals(""))
             {
@@ -726,11 +732,20 @@ public class PInsertTMP extends javax.swing.JFrame {
             int resp = JOptionPane.showConfirmDialog(null, "¿Esta seguro de Insertar todos los archivos RALAB?", "Alerta!", JOptionPane.YES_NO_OPTION);   
            if (resp == JOptionPane.YES_OPTION) {
                System.out.println("Insertando...");
+               if (B_acumula==false){
+               procedure.elimina_v3_TMP_TR(clave_entidad, Periodo, clave_organo, "TMP");
+               CTablas1.setSelectedIndex(0);   
+                ReadCtrl.Read_Control_Expediente();
+                jTextField1.setText(readControl.rutaCarpetaArchivos);    
+               }
+                   if (Estatus.equals("") && B_acumula==true)
+                   {
                procedure.elimina_v3_TMP_TR(clave_entidad, Periodo, clave_organo, "TMP");
                CTablas1.setSelectedIndex(0);   
                 ReadCtrl.Read_Control_Expediente();
                 jTextField1.setText(readControl.rutaCarpetaArchivos); 
-
+               }
+               
                 CTablas1.setSelectedIndex(1);   
                 ReadAud.Read_Audiencias();
                 jTextField1.setText(readAud.rutaCarpetaArchivos);
@@ -836,7 +851,7 @@ public class PInsertTMP extends javax.swing.JFrame {
                 inser.setVisible(true);
                 // jRadioButton2.setSelected(false);
                 // CarpetaArchivos=false; 
-                
+               
            }else{
                JOptionPane.showMessageDialog(null, "No se ha seleccionado ningun archivo");
            }
@@ -857,6 +872,11 @@ public class PInsertTMP extends javax.swing.JFrame {
          
     }//GEN-LAST:event_InsertarActionPerformed
 
+    public void  Inserta_Menos_Control_expediente(){
+    
+    }
+    
+    
     private void Insertar1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_Insertar1ActionPerformed
         // TODO add your handling code here:
         FileDialog dialogoArchivo;
@@ -1338,6 +1358,25 @@ public class PInsertTMP extends javax.swing.JFrame {
             lLCTablas();
         }
     }//GEN-LAST:event_R4ActionPerformed
+
+    private void jRadioButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jRadioButton3ActionPerformed
+        // TODO add your handling code here:
+        int respuesta = JOptionPane.showConfirmDialog(
+        null,
+        "¿Esta seguro de Acumular la info?, no se borrara la info con el mismo periodo",
+        "Confirmación",
+        JOptionPane.YES_NO_OPTION,
+        JOptionPane.QUESTION_MESSAGE
+);
+        if (respuesta == JOptionPane.YES_OPTION) {
+         B_acumula=true;
+         jRadioButton3.setSelected(true);
+} else if (respuesta == JOptionPane.NO_OPTION) {
+        B_acumula=false;
+        jRadioButton3.setSelected(false);
+}
+        
+    }//GEN-LAST:event_jRadioButton3ActionPerformed
     public void Valores(){
         rutaT = jTextField1.getText();
 
@@ -1606,6 +1645,7 @@ public class PInsertTMP extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JRadioButton jRadioButton1;
     private javax.swing.JRadioButton jRadioButton2;
+    private javax.swing.JRadioButton jRadioButton3;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JRadioButton rbtnEstatal;
     private javax.swing.JRadioButton rbtnFederal;

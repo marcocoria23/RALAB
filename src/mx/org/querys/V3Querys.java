@@ -643,7 +643,7 @@ public ArrayList PeriodoNEstatus(){
        
 } 
   
-  
+    
   public String Estatus_TR(String entidad,String claveorgano,String periodo){
  conexion.Conectar();
  String TotalReg="";
